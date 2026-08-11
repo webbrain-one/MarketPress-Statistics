@@ -94,6 +94,11 @@
                         maxWidth = $t.width(),
                         id = $t.attr('id');
         
+                    // prevent pies from being rendered if there is no data to display
+                    if (!$t.text().trim()) {
+                        return;
+                    }
+
                     if(!id) {
                         id = 'bigtext-id' + (counter++);
                         $t.attr('id', id);
